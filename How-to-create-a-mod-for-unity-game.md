@@ -4,7 +4,7 @@ Unity works on the csharp language, so creating a mod may seem hardcore, but you
 ## Project creation
 1. Download and install Microsoft Visual Studio Community 2017 with C #
 2. Open the project creation and select 'Class Library (NET Framework)'. Change name to 'TestMod'. Open the project properties and target platform should be 'Net Framework 3.5' or 'Net Framework 4.0' for the newer Unity version.
-3. You need to add references to game files 'Assembly-CSharp.dll', 'Assembly-CSharp-firstpass.dll', '0Harmony.dll', 'UnityEngine.dll', 'UnityEngine.UI.dll' which are located in 'Managed' folder of the game. If the unity version is 2017 or higher you need to add additional files 'UnityEngine.CoreModule.dll', 'UnityEngine.IMGUIModule.dll'. Now we can use the game and unity mod manager functions. Note - unity mod manager should already be installed.
+3. You need to add references to game files 'Assembly-CSharp.dll', 'Assembly-CSharp-firstpass.dll', 'UnityEngine.dll', 'UnityEngine.UI.dll' which are located in 'Managed' folder and to UMM files 'UnityModManager.dll', '0Harmony.dll' which are located in 'Managed/UnityModManager' folder. If the unity version is 2017 or higher you need to add additional files 'UnityEngine.CoreModule.dll', 'UnityEngine.IMGUIModule.dll'. Now we can use the game and unity mod manager functions. Note - unity mod manager should already be installed.
 ## Information file
 Create an information file 'Info.json' so that the mod manager can read it and determine which files need to load when starting the game. The file is written in json and must be placed in the 'Mods' folder and one more folder e.g. '\Steam\steamapps\common\YourGame\Mods\TestMod\Info.json'.
 ```json
