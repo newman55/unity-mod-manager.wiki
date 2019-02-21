@@ -4,7 +4,7 @@ Unity works on the csharp language, so creating a mod may seem hardcore, but you
 ## Project creation
 1. Download and install Microsoft Visual Studio Community 2017 with C #
 2. Open the project creation and select 'Class Library (NET Framework)'. Change name to 'TestMod'. Open the project properties and target platform should be 'Net Framework 3.5' or 'Net Framework 4.0' for the newer Unity version.
-3. You need to add references to game files 'Assembly-CSharp.dll', 'Assembly-CSharp-firstpass.dll', '0Harmony12.dll', 'UnityEngine.dll', 'UnityEngine.UI.dll' which are located in 'Managed' folder of the game. If the unity version is 2017 or higher you need to add additional files 'UnityEngine.CoreModule.dll', 'UnityEngine.IMGUIModule.dll'. Now we can use the game and unity mod manager functions. Note - unity mod manager should already be installed.
+3. You need to add references to game files 'Assembly-CSharp.dll', 'Assembly-CSharp-firstpass.dll', '0Harmony.dll', 'UnityEngine.dll', 'UnityEngine.UI.dll' which are located in 'Managed' folder of the game. If the unity version is 2017 or higher you need to add additional files 'UnityEngine.CoreModule.dll', 'UnityEngine.IMGUIModule.dll'. Now we can use the game and unity mod manager functions. Note - unity mod manager should already be installed.
 ## Information file
 Create an information file 'Info.json' so that the mod manager can read it and determine which files need to load when starting the game. The file is written in json and must be placed in the 'Mods' folder and one more folder e.g. '\Steam\steamapps\common\YourGame\Mods\TestMod\Info.json'.
 ```json
@@ -25,7 +25,7 @@ Create an information file 'Info.json' so that the mod manager can read it and d
   "EntryMethod": "TestMod.Main.Load"
 }
 
-* Id - Unique string. (Required)
+* Id - Unique string. It is desirable to match the folder name. (Required)
 * DisplayName - Name or Title. (Optional)
 * Author - (Optional)
 * Version - Need for dependent mods and to check for updates. (Required)
@@ -40,7 +40,7 @@ Create an information file 'Info.json' so that the mod manager can read it and d
 The mod manager supports several variants of the 'Load' functions. Use only one.
 ```csharp
 using UnityEngine;
-using Harmony12;
+using Harmony;
 using UnityModManagerNet;
 
 namespace TestMod
@@ -58,10 +58,13 @@ namespace TestMod
             // modEntry.Info - Contains all fields from the 'Info.json' file.
             // modEntry.Path - The path to the mod folder e.g. '\Steam\steamapps\common\YourGame\Mods\TestMod\'.
             // modEntry.Active - Active or inactive.
-            // modEntry.Logger - Writes logs to the 'UnityModManager.log' file.
+            // modEntry.Logger - Writes logs to the 'Log.txt' file.
             // modEntry.OnToggle - The presence of this function will let the mod manager know that the mod can be safely disabled during the game.
-            // modEntry.OnGUI - Drawing mod options.
+            // modEntry.OnGUI - Called to draw UI.
             // modEntry.OnSaveGUI - Called while saving.
+            // modEntry.OnUpdate- Called by MonoBehaviour.Update.
+            // modEntry.OnLateUpdate- Called by MonoBehaviour.LateUpdate.
+            // modEntry.OnFixedUpdate- Called by MonoBehaviour.FixedUpdate.
         }
 
         // Send a response to the mod manager about the launch status, success or not.
@@ -73,9 +76,10 @@ namespace TestMod
 }
 ```
 You can add a function that will control on/off mode. This function is optional. 
+If the function is missing, the mod may turn on, but it will turn off only after restarting the game.
 ```csharp
 using UnityEngine;
-using Harmony12;
+using Harmony;
 using UnityModManagerNet;
 
 namespace TestMod
@@ -91,10 +95,12 @@ namespace TestMod
         }
 
         // Called when the mod is turned to on/off.
+        // With this function you control an operation of the mod and inform users whether it is enabled or not.
         static bool OnToggle(UnityModManager.ModEntry modEntry, bool value /* active or inactive */)
         {
+            SomeAction();
             enabled = value;
-            return true; // Permit or not.
+            return true; // If true, the mod will switch the state. If not, the state will not change.
         }
     }
 }
