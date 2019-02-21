@@ -11,7 +11,7 @@ Create an information file 'Info.json' so that the mod manager can read it and d
 ﻿{
   "Id": "TestMod",
   "DisplayName": "Test Mod",
-  "Author": "newman55",
+  "Author": "username",
   "Version": "1.0.0",
   "ManagerVersion": "1.0.0",
   "Requirements": ["SomeMod-1.0.0", "AnotherMod"],
@@ -62,9 +62,9 @@ namespace TestMod
             // modEntry.OnToggle - The presence of this function will let the mod manager know that the mod can be safely disabled during the game.
             // modEntry.OnGUI - Called to draw UI.
             // modEntry.OnSaveGUI - Called while saving.
-            // modEntry.OnUpdate- Called by MonoBehaviour.Update.
-            // modEntry.OnLateUpdate- Called by MonoBehaviour.LateUpdate.
-            // modEntry.OnFixedUpdate- Called by MonoBehaviour.FixedUpdate.
+            // modEntry.OnUpdate - Called by MonoBehaviour.Update.
+            // modEntry.OnLateUpdate - Called by MonoBehaviour.LateUpdate.
+            // modEntry.OnFixedUpdate - Called by MonoBehaviour.FixedUpdate.
         }
 
         // Send a response to the mod manager about the launch status, success or not.
@@ -75,6 +75,7 @@ namespace TestMod
     }
 }
 ```
+***
 You can add a function that will control on/off mode. This function is optional. 
 If the function is missing, the mod may turn on, but it will turn off only after restarting the game.
 ```csharp
@@ -104,6 +105,7 @@ namespace TestMod
     }
 }
 ```
+***
 A simple example of how to bind any action to keys.
 ```csharp
 using UnityEngine;
@@ -132,7 +134,8 @@ namespace TestMod
     }
 }
 ```
-An example of how to draw a mod menu for a UMM UI.
+***
+An example of how to draw a mod menu for a UMM UI. Some IMGUI [documentation](https://docs.unity3d.com/Manual/GUIScriptingGuide.html).
 ```csharp
 using UnityEngine;
 using UnityModManagerNet;
@@ -148,7 +151,7 @@ namespace TestMod
 
         static bool Load(UnityModManager.ModEntry modEntry)
         {
-            modEntry.OnGUI= OnGUI;
+            modEntry.OnGUI = OnGUI;
             return true;
         }
 
@@ -166,6 +169,7 @@ namespace TestMod
     }
 }
 ```
+***
 With harmony patches, you can completely take control of game functions. How to do this better to read the official [wiki](https://github.com/pardeike/Harmony/wiki/).
 Here is an example.
 ```csharp
