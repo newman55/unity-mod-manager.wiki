@@ -40,7 +40,6 @@ Create an information file 'Info.json' so that the mod manager can read it and d
 The mod manager supports several variants of the 'Load' functions. Use only one.
 ```csharp
 using UnityEngine;
-using Harmony;
 using UnityModManagerNet;
 
 namespace TestMod
@@ -50,6 +49,7 @@ namespace TestMod
         // Simply call.
         static void Load() 
         {
+            // Something
         }
 
         // Transfer a variable with data about the mod.
@@ -70,7 +70,7 @@ namespace TestMod
         // Send a response to the mod manager about the launch status, success or not.
         static bool Load(UnityModManager.ModEntry modEntry)
         {
-            return true; 
+            return true; // If false the mod will show an error.
         }
     }
 }
@@ -79,7 +79,6 @@ You can add a function that will control on/off mode. This function is optional.
 If the function is missing, the mod may turn on, but it will turn off only after restarting the game.
 ```csharp
 using UnityEngine;
-using Harmony;
 using UnityModManagerNet;
 
 namespace TestMod
@@ -105,11 +104,73 @@ namespace TestMod
     }
 }
 ```
-It remains the most important thing to add harmony patches. But it's better to read the official [wiki](https://github.com/pardeike/Harmony/wiki/).
+A simple example of how to bind any action to keys.
+```csharp
+using UnityEngine;
+using UnityModManagerNet;
+
+namespace TestMod
+{
+    static class Main
+    {
+        public static bool enabled;
+
+        static bool Load(UnityModManager.ModEntry modEntry)
+        {
+            modEntry.OnUpdate = OnUpdate;
+            return true;
+        }
+
+        static void OnUpdate(UnityModManager.ModEntry modEntry, float dt)
+        {
+            if (Input.GetKeyDown(KeyCode.F1))
+            {
+                 Player.health = 9999f;
+                 Player.weapon.ammo = 9999f;
+            }
+        }
+    }
+}
+```
+An example of how to draw a mod menu for a UMM UI.
+```csharp
+using UnityEngine;
+using UnityModManagerNet;
+using UnityEngine.UI;
+
+namespace TestMod
+{
+    static class Main
+    {
+        public static bool enabled;
+        public static string health;
+        public static string ammo;
+
+        static bool Load(UnityModManager.ModEntry modEntry)
+        {
+            modEntry.OnGUI= OnGUI;
+            return true;
+        }
+
+        static void OnGUI(UnityModManager.ModEntry modEntry)
+        {
+            GUILayout.Label("God mode");
+            health = GUILayout.TextField(health, GUILayout.Width(100f));
+            ammo = GUILayout.TextField(ammo, GUILayout.Width(100f));
+            if (GUILayout.Button("Apply") && int.TryParse(health, out var h) && int.TryParse(ammo, out var a))
+            {
+                 Player.health = h;
+                 Player.weapon.ammo = a;
+            }
+        }
+    }
+}
+```
+With harmony patches, you can completely take control of game functions. How to do this better to read the official [wiki](https://github.com/pardeike/Harmony/wiki/).
 Here is an example.
 ```csharp
 using UnityEngine;
-using Harmony12;
+using Harmony;
 using UnityModManagerNet;
 
 namespace TestMod
@@ -153,7 +214,7 @@ namespace TestMod
 Now the function 'Application.loadedLevelName' will always return "New Level Name" string. Similarly, we can change any value in the game.
 
 Last, compile this code and copy the 'TestMod.dll' file to the 'Info.json' file.
-After starting the game, you will see messages in the 'UnityModManager.log' file.
+After starting the game, you will see messages in the 'Log.txt' file.
 Also detailed log can be found in YourGame\YourGame_Data\output_log.txt or c:\Users\%USERNAME%\AppData\LocalLow\YourGame\output_log.txt.
 ## Additionally
 You can explore the game code using the [dnspy](https://github.com/0xd4d/dnSpy) editor. Also available source code of my [mods](https://github.com/newman55/unity-mods).
