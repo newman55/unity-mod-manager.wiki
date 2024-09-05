@@ -1,5 +1,5 @@
 ## Config
-[Unity Mod Manager](https://www.nexusmods.com/site/mods/21/) can support most games created on the Unity engine, you just need to create a config for this.
+[Unity Mod Manager](https://www.nexusmods.com/site/mods/21/) can support most games created on the Unity engine (excluding games compiling as ILCPP), you just need to create a config for this.
 Find the configuration file `UnityModManagerConfig.xml` and add the code for the new game, the example below.
 ```xml
 <GameInfo Name="Some Game">
