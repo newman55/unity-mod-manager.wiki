@@ -133,8 +133,6 @@ public class Settings : UnityModManager.ModSettings, IDrawable
 
 `CustomGUI` is a delegate that allows you to add any GUI to complement the generated one.
 
-Some attributes such as `DrawSpace`, `DrawBeginHorizontal` and others will help you to change the layout.
-
 All supported field types: `bool, int, long, float, double, int[], long[], float[], double[], string, Vector2, Vector3, Vector4, Color, KeyBinding, Enum (w/o flags)`. If some field type does not support `DrawType`, will be thrown an exception.
 
 If you need several separate configuration files, implement the `GetPath` method from `UnityModManager.ModSettings`
@@ -147,4 +145,21 @@ public class Settings : UnityModManager.ModSettings
     }
 }
 ```
+## Layout
+Attributes `DrawSpace`, `DrawFlexibleSpace`, `DrawBeginHorizontal`, `DrawEndHorizontal`, `DrawBeginVertical`, `DrawEndVertical` will help you to change the layout.
+
+If necessary, you can create your own attribute by inheriting the `DrawPropertyAttribute`.
+```csharp
+[AttributeUsage(AttributeTargets.Field, AllowMultiple = false)]
+public class DrawLabelAttribute : DrawPropertyAttribute
+{
+    public string Text;
+
+    public override void Draw()
+    {
+        GUILayout.Label(Text);
+    }
+}
+```
+***
 Some examples can be found [here](https://github.com/newman55/unity-mods/tree/master/mm).
